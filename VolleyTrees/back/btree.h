@@ -4,7 +4,6 @@
 #include <stdexcept>
 
 class BTree {
-    friend struct Access;
 private:
     class Node {
     public:
@@ -17,15 +16,23 @@ private:
 
     int findIndex(Node* node, int value) {
         int i = 0;
-        while (i < (int)node->keys.size() && node->keys[i] < value) i++;
+        while (i < (int)node->keys.size() && node->keys[i] < value){
+            i++;
+        } 
         return i;
     }
 
     bool find(Node* node, int value) {
-        if (!node) return false;
+        if (!node){
+             return false;
+        }
         int i = findIndex(node, value);
-        if (i < (int)node->keys.size() && node->keys[i] == value) return true;
-        if (node->children.empty()) return false;
+        if (i < (int)node->keys.size() && node->keys[i] == value){
+             return true;
+        }
+        if (node->children.empty()){
+             return false;
+        }
         return find(node->children[i], value);
     }
 
@@ -33,10 +40,14 @@ private:
         Node* left = parent->children[i];
         Node* right = new Node();
         int middle = left->keys[t - 1];
-        for (int j = t; j < 2 * t - 1; j++) right->keys.push_back(left->keys[j]);
+        for (int j = t; j < 2 * t - 1; j++){
+             right->keys.push_back(left->keys[j]);
+        }
         left->keys.resize(t - 1);
         if (!left->children.empty()) {
-            for (int j = t; j < 2 * t; j++) right->children.push_back(left->children[j]);
+            for (int j = t; j < 2 * t; j++){
+                 right->children.push_back(left->children[j]);
+            }
             left->children.resize(t);
         }
         parent->keys.insert(parent->keys.begin() + i, middle);
@@ -51,7 +62,9 @@ private:
         }
         if ((int)node->children[i]->keys.size() == 2 * t - 1) {
             split(node, i);
-            if (value > node->keys[i]) i++;
+            if (value > node->keys[i]){
+                 i++;
+            }
         }
         insert(node->children[i], value);
     }
@@ -60,8 +73,12 @@ private:
         Node* left = node->children[i];
         Node* right = node->children[i + 1];
         left->keys.push_back(node->keys[i]);
-        for (int value : right->keys) left->keys.push_back(value);
-        for (Node* child : right->children) left->children.push_back(child);
+        for (int value : right->keys){
+             left->keys.push_back(value);
+        }
+        for (Node* child : right->children){
+             left->children.push_back(child);
+        }
         node->keys.erase(node->keys.begin() + i);
         node->children.erase(node->children.begin() + i + 1);
         delete right;
@@ -93,17 +110,21 @@ private:
 
     void remove(Node* node, int value) {
         int i = findIndex(node, value);
-        if (i < (int)node->keys.size() && node->keys[i] == value) {
+        if (i < (int)node->keys.size() and node->keys[i] == value) {
             if (node->children.empty()) {
                 node->keys.erase(node->keys.begin() + i);
             } else if ((int)node->children[i]->keys.size() >= t) {
                 Node* temp = node->children[i];
-                while (!temp->children.empty()) temp = temp->children.back();
+                while (!temp->children.empty()){
+                     temp = temp->children.back();
+                }
                 node->keys[i] = temp->keys.back();
                 remove(node->children[i], node->keys[i]);
             } else if ((int)node->children[i + 1]->keys.size() >= t) {
                 Node* temp = node->children[i + 1];
-                while (!temp->children.empty()) temp = temp->children.front();
+                while (!temp->children.empty()){
+                     temp = temp->children.front();
+                }
                 node->keys[i] = temp->keys.front();
                 remove(node->children[i + 1], node->keys[i]);
             } else {
@@ -116,7 +137,7 @@ private:
         if ((int)node->children[i]->keys.size() == t - 1) {
             if (i > 0 && (int)node->children[i - 1]->keys.size() >= t) {
                 borrowLeft(node, i);
-            } else if (i + 1 < (int)node->children.size() && (int)node->children[i + 1]->keys.size() >= t) {
+            } else if (i + 1 < (int)node->children.size() and (int)node->children[i + 1]->keys.size() >= t) {
                 borrowRight(node, i);
             } else if (i + 1 < (int)node->children.size()) {
                 merge(node, i);
@@ -131,9 +152,13 @@ private:
     void preorder(Node* node) {
         if (node) {
             std::cout << "[ ";
-            for (int value : node->keys) std::cout << value << " ";
+            for (int value : node->keys){
+                std::cout << value << " ";
+            } 
             std::cout << "] ";
-            for (Node* child : node->children) preorder(child);
+            for (Node* child : node->children){
+                 preorder(child);
+            }
         }
     }
 
@@ -171,7 +196,11 @@ public:
         remove(root, value);
         if (root->keys.empty()) {
             Node* temp = root;
-            root = root->children.empty() ? nullptr : root->children[0];
+            if(root->children.empty()){
+                 root=nullptr;
+             } else{
+                root=root->children[0];
+             }
             delete temp;
         }
     }

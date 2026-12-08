@@ -13,7 +13,6 @@ public:
 
 
 class AVL {
-    friend struct Access;
 public:
 
     AVL() : root(nullptr) {}
@@ -43,7 +42,11 @@ private:
     }
 
     int getBalance(Node* node) {
-        return node ? height(node->left) - height(node->right) : 0;
+        if(node== nullptr) {
+            return 0;
+        } else{
+            return height(node->left) - height(node->right);
+        }
     }
 
     Node* rightRotate(Node* y) {
@@ -89,20 +92,21 @@ private:
 
         int balance = getBalance(node);
 
-        if (balance > 1 && value < node->left->value) {
+        if (balance > 1 and value < node->left->value) {
             return rightRotate(node);
         }
 
-        if (balance < -1 && value > node->right->value) {
+        if (balance < -1 and value > node->right->value) {
             return leftRotate(node);
         }
 
-        if (balance > 1 && value > node->left->value) {
+        if (balance > 1 and value > node->left->value) {
             node->left = leftRotate(node->left);
             return rightRotate(node);
         }
 
-        if (balance < -1 && value < node->right->value) {
+        if (balance < -1 and
+             value < node->right->value) {
             node->right = rightRotate(node->right);
             return leftRotate(node);
         }
@@ -126,7 +130,7 @@ private:
         } else if (value > node->value) {
             node->right = remove(node->right, value);
         } else {
-            if (!node->left || !node->right) {
+            if (!node->left or !node->right) {
                 Node* temp = node->left ? node->left : node->right;
 
                 if (!temp) { 
@@ -155,7 +159,7 @@ private:
             return rightRotate(node);
         }
 
-        if (balance > 1 && getBalance(node->left) < 0) {
+        if (balance > 1 and getBalance(node->left) < 0) {
             node->left = leftRotate(node->left);
             return rightRotate(node);
         }

@@ -12,7 +12,6 @@ public:
 };
 
 class Treap {
-    friend struct Access;
 public:
     Treap() : root(nullptr), gen(std::random_device{}()) {}
 
@@ -89,7 +88,11 @@ private:
     bool find(Node* node, int key) {
         if (!node) return false;
         if (node->key == key) return true;
-        return key < node->key ? find(node->left, key) : find(node->right, key);
+        if (key < node->key)  {
+            return find(node->left, key);
+         } else {
+            return find(node->right, key);
+         }
     }
 
     void preorder(Node* node) {

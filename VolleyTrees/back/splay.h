@@ -2,7 +2,6 @@
 #include <iostream>
 
 class Splay {
-    friend struct Access;
 private:
     class Node {
     public:
@@ -31,15 +30,23 @@ private:
     Node* splay(Node* node, int value) {
         if (!node || node->value == value) return node;
         if (value < node->value) {
-            if (!node->left) return node;
+            if (!node->left){
+                return node;
+            }
             if (value < node->left->value) {
                 node->left->left = splay(node->left->left, value);
                 node = rightRotate(node);
             } else if (value > node->left->value) {
                 node->left->right = splay(node->left->right, value);
-                if (node->left->right) node->left = leftRotate(node->left);
+                if (node->left->right) {
+                    node->left = leftRotate(node->left);
+                }
             }
-            return node->left ? rightRotate(node) : node;
+            if( node->left) {
+                return rightRotate(node);
+             } else{
+                return node;
+             } 
         }
         if (!node->right) return node;
         if (value > node->right->value) {
@@ -47,9 +54,15 @@ private:
             node = leftRotate(node);
         } else if (value < node->right->value) {
             node->right->left = splay(node->right->left, value);
-            if (node->right->left) node->right = rightRotate(node->right);
+            if (node->right->left) {
+                node->right = rightRotate(node->right);
+            }
         }
-        return node->right ? leftRotate(node) : node;
+        if( node->right) {
+             return leftRotate(node);
+         }else{
+                return node;
+         } 
     }
 
     void preorder(Node* node) {
@@ -96,7 +109,7 @@ public:
 
     bool search(int value) {
         root = splay(root, value);
-        return root && root->value == value;
+        return root and root->value == value;
     }
 
     void remove(int value) {
