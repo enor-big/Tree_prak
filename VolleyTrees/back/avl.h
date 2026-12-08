@@ -1,19 +1,13 @@
 #include <iostream>
 #include <algorithm>
 
-class Node {
-public:
-    int value; 
-    Node* left;     
-    Node* right; 
-    int height;    
 
-    Node(int val) : value(val), left(nullptr), right(nullptr), height(0) {}
-};
 
 
 class AVL {
+
     friend struct Access;
+
 public:
 
     AVL() : root(nullptr) {}
@@ -33,6 +27,15 @@ public:
     }
 
 private:
+    class Node {
+    public:
+        int value; 
+        Node* left;     
+        Node* right; 
+        int height;    
+
+        Node(int val) : value(val), left(nullptr), right(nullptr), height(0) {}
+    };
     Node* root; 
     int height(Node* node) {
         if (node == nullptr) {
