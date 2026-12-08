@@ -6,8 +6,9 @@ const readline = require('node:readline');
 
 const binary = join(__dirname, process.platform === 'win32' ? 'trees.exe' : 'trees');
 const build = spawnSync(process.env.CXX || 'g++',
-    ['-std=c++17', '-O2', join(__dirname, 'native', 'main.cpp'), '-o', binary],
-    { stdio: 'inherit' });
+    ['-std=c++17', '-O2', 'back/main.cpp', '-o',
+        process.platform === 'win32' ? 'trees.exe' : 'trees'],
+    { cwd: __dirname, stdio: 'inherit' });
 if (build.error || build.status !== 0) {
     console.error('Не удалось собрать C++. Проверьте g++ в PATH или задайте CXX.');
     process.exit(1);
@@ -59,7 +60,7 @@ const server = http.createServer((request, response) => {
     const asset = assets[url.pathname];
     if (!asset || request.method !== 'GET') return response.writeHead(404).end();
     response.writeHead(200, { 'Content-Type': asset[1] + '; charset=utf-8' });
-    createReadStream(join(__dirname, 'public', asset[0])).pipe(response);
+    createReadStream(join(__dirname, 'front', asset[0])).pipe(response);
 });
 server.on('error', error => {
     console.error(error.message);

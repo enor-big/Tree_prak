@@ -4,6 +4,7 @@
 #include <stdexcept>
 
 class BTree {
+    friend struct Access;
 private:
     class Node {
     public:

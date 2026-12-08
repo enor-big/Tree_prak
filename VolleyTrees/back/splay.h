@@ -2,6 +2,7 @@
 #include <iostream>
 
 class Splay {
+    friend struct Access;
 private:
     class Node {
     public:

@@ -3,6 +3,7 @@
 #include <limits>
 
 class Node {
+    
 public:
     int value, key, priority; 
     Node* left;     
@@ -12,6 +13,7 @@ public:
 };
 
 class Treap {
+    friend struct Access;
 public:
     Treap() : root(nullptr), gen(std::random_device{}()) {}
 

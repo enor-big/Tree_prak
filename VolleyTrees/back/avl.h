@@ -13,6 +13,7 @@ public:
 
 
 class AVL {
+    friend struct Access;
 public:
 
     AVL() : root(nullptr) {}
