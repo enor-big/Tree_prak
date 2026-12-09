@@ -24,8 +24,15 @@ template<class N, class F> void binary(N* root,N* nil,Buffer& out,F info){
 }
 namespace avl {
 #include "AVL.h"
-struct Access {static void snapshot(AVL& t,Buffer& b){binary(t.root,(Node*)nullptr,b,[](Node* n){return std::vector<int>{0,n->height,0};});}};
-}
+
+struct Access {
+    static void snapshot(AVL& t, Buffer& b) {
+        binary(t.root, static_cast<AVL::Node*>(nullptr), b, [](AVL::Node* n) {
+            return std::vector<int>{0, n->height, 0};
+        });
+    }
+};
+} 
 namespace treap {
 #include "treap.h"
 struct Access {static void snapshot(Treap& t,Buffer& b){binary(t.root,(Node*)nullptr,b,[](Node* n){return std::vector<int>{0,0,n->priority};});}};
